@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/cache/
+data/*.log
+data/*.xlsx
+data/derived/rain/
+pipeline/.venv/
+__pycache__/
+.DS_Store

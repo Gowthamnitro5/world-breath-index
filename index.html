@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Breath Index</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <header class="topbar">
+        <div>
+          <p class="kicker" id="status">Loading live Open-Meteo readings…</p>
+          <h1>World Breath Index</h1>
+        </div>
+        <div class="actions">
+          <button id="world" type="button" hidden>Back to world</button>
+          <button id="share" type="button">Copy city link</button>
+        </div>
+      </header>
+      <aside class="panel cities">
+        <p class="label">Worst breath right now</p>
+        <div id="city-list"></div>
+      </aside>
+      <aside class="panel readout">
+        <p class="label" id="city-name">Loading</p>
+        <p class="pm" id="pm-value">—</p>
+        <p class="unit">Breath Index · PM2.5 raised when wind is weak</p>
+        <dl id="stats"></dl>
+        <div data-lab hidden>
+          <p class="label">Shut a source</p>
+          <div class="toggles">
+            <button type="button" data-source="fire" class="on">Fires</button>
+            <button type="button" data-source="industry" class="on">Industry</button>
+            <button type="button" data-source="traffic" class="on">Traffic</button>
+          </div>
+        </div>
+        <p class="note" id="story"></p>
+      </aside>
+      <footer class="disclaimer">
+        PM2.5 is CAMS model air corrected against OpenAQ ground stations, with a range from held-out tests. Warming from ERA5 and CMIP6 high-emission models. A research index, not an official AQI.
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

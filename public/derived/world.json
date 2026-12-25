@@ -1,0 +1,1360 @@
+{
+ "generatedAt": "2026-12-25T09:33+00:00",
+ "model": {
+  "stations": 592,
+  "blindRegionRmse": 16.09,
+  "rawCamsRmse": 17.5
+ },
+ "cities": [
+  {
+   "id": "delhi",
+   "name": "Delhi",
+   "country": "India",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "pm25": 218.3,
+   "pm25Range": [
+    117.0,
+    417.8
+   ],
+   "pm25Cams24h": 107.7,
+   "pm25CamsNow": 66.8,
+   "aqi": 188,
+   "windKmh": 6.4,
+   "windFrom": "ESE",
+   "breath": 310.0,
+   "observedAt": "2026-12-25T14:30",
+   "climate": {
+    "id": "delhi",
+    "warmedSince1980": -0.08,
+    "warmingBy2050": 1.45,
+    "warmingBy2050Range": [
+     1.3,
+     1.69
+    ],
+    "hotSeasonMaxNow": 34.5,
+    "hotSeasonMaxChangeSince1980": 0.75,
+    "hotSeasonMaxChangeBy2050": 0.91,
+    "models": 3
+   },
+   "rain": {
+    "lat": 28.5,
+    "lon": 77.25,
+    "normalAnnualMm": 561,
+    "normalMonsoonMm": 465,
+    "normalWetDays": 38.2,
+    "annual2024Mm": 649,
+    "anomaly2024Pct": 15.6,
+    "heavyDaysPerYearThen": 1.4,
+    "heavyDaysPerYearNow": 0.7
+   }
+  },
+  {
+   "id": "kolkata",
+   "name": "Kolkata",
+   "country": "India",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "pm25": 149.7,
+   "pm25Range": [
+    80.0,
+    286.7
+   ],
+   "pm25Cams24h": 196.6,
+   "pm25CamsNow": 123.4,
+   "aqi": 270,
+   "windKmh": 4.0,
+   "windFrom": "NNW",
+   "breath": 239.5,
+   "observedAt": "2026-12-25T14:30",
+   "climate": {
+    "id": "kolkata",
+    "warmedSince1980": 0.61,
+    "warmingBy2050": 0.86,
+    "warmingBy2050Range": [
+     0.77,
+     0.91
+    ],
+    "hotSeasonMaxNow": 37.2,
+    "hotSeasonMaxChangeSince1980": 2.71,
+    "hotSeasonMaxChangeBy2050": 1.13,
+    "models": 3
+   },
+   "rain": {
+    "lat": 22.5,
+    "lon": 88.25,
+    "normalAnnualMm": 1548,
+    "normalMonsoonMm": 1102,
+    "normalWetDays": 83.8,
+    "annual2024Mm": 1711,
+    "anomaly2024Pct": 10.5,
+    "heavyDaysPerYearThen": 2.6,
+    "heavyDaysPerYearNow": 3.7
+   }
+  },
+  {
+   "id": "dhaka",
+   "name": "Dhaka",
+   "country": "Bangladesh",
+   "lat": 23.8103,
+   "lon": 90.4125,
+   "pm25": 147.7,
+   "pm25Range": [
+    79.0,
+    282.9
+   ],
+   "pm25Cams24h": 97.1,
+   "pm25CamsNow": 45.9,
+   "aqi": 180,
+   "windKmh": 4.8,
+   "windFrom": "WNW",
+   "breath": 227.4,
+   "observedAt": "2026-12-25T15:00",
+   "climate": {
+    "id": "dhaka",
+    "warmedSince1980": 0.9,
+    "warmingBy2050": 1.27,
+    "warmingBy2050Range": [
+     0.95,
+     1.44
+    ],
+    "hotSeasonMaxNow": 35.4,
+    "hotSeasonMaxChangeSince1980": 3.56,
+    "hotSeasonMaxChangeBy2050": 2.92,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "kathmandu",
+   "name": "Kathmandu",
+   "country": "Nepal",
+   "lat": 27.7172,
+   "lon": 85.324,
+   "pm25": 127.0,
+   "pm25Range": [
+    67.9,
+    243.4
+   ],
+   "pm25Cams24h": 72.1,
+   "pm25CamsNow": 49.6,
+   "aqi": 161,
+   "windKmh": 4.8,
+   "windFrom": "NW",
+   "breath": 195.6,
+   "observedAt": "2026-12-25T14:45",
+   "climate": {
+    "id": "kathmandu",
+    "warmedSince1980": 0.47,
+    "warmingBy2050": 1.44,
+    "warmingBy2050Range": [
+     1.04,
+     1.66
+    ],
+    "hotSeasonMaxNow": 26.7,
+    "hotSeasonMaxChangeSince1980": 1.39,
+    "hotSeasonMaxChangeBy2050": 0.54,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "lahore",
+   "name": "Lahore",
+   "country": "Pakistan",
+   "lat": 31.5204,
+   "lon": 74.3587,
+   "pm25": 177.2,
+   "pm25Range": [
+    94.9,
+    339.4
+   ],
+   "pm25Cams24h": 187.5,
+   "pm25CamsNow": 50.4,
+   "aqi": 268,
+   "windKmh": 11.8,
+   "windFrom": "ESE",
+   "breath": 179.9,
+   "observedAt": "2026-12-25T14:00",
+   "climate": {
+    "id": "lahore",
+    "warmedSince1980": -0.28,
+    "warmingBy2050": 2.39,
+    "warmingBy2050Range": [
+     2.09,
+     2.59
+    ],
+    "hotSeasonMaxNow": 35.2,
+    "hotSeasonMaxChangeSince1980": 0.02,
+    "hotSeasonMaxChangeBy2050": 2.95,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "ulaanbaatar",
+   "name": "Ulaanbaatar",
+   "country": "Mongolia",
+   "lat": 47.8864,
+   "lon": 106.9057,
+   "pm25": 126.6,
+   "pm25Range": [
+    67.7,
+    242.7
+   ],
+   "pm25Cams24h": 63.5,
+   "pm25CamsNow": 33.3,
+   "aqi": 155,
+   "windKmh": 6.9,
+   "windFrom": "SSW",
+   "breath": 175.0,
+   "observedAt": "2026-12-25T17:00",
+   "climate": {
+    "id": "ulaanbaatar",
+    "warmedSince1980": 2.67,
+    "warmingBy2050": 1.31,
+    "warmingBy2050Range": [
+     1.09,
+     1.5
+    ],
+    "hotSeasonMaxNow": 24.4,
+    "hotSeasonMaxChangeSince1980": 2.26,
+    "hotSeasonMaxChangeBy2050": 2.45,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "bishkek",
+   "name": "Bishkek",
+   "country": "Kyrgyzstan",
+   "lat": 42.8746,
+   "lon": 74.5698,
+   "pm25": 76.3,
+   "pm25Range": [
+    40.6,
+    146.7
+   ],
+   "pm25Cams24h": 26.3,
+   "pm25CamsNow": 31.5,
+   "aqi": 82,
+   "windKmh": 3.5,
+   "windFrom": "WNW",
+   "breath": 125.0,
+   "observedAt": "2026-12-25T15:00",
+   "climate": {
+    "id": "bishkek",
+    "warmedSince1980": 1.36,
+    "warmingBy2050": 2.2,
+    "warmingBy2050Range": [
+     0.94,
+     2.88
+    ],
+    "hotSeasonMaxNow": 31.6,
+    "hotSeasonMaxChangeSince1980": 2.38,
+    "hotSeasonMaxChangeBy2050": 2.56,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "tehran",
+   "name": "Tehran",
+   "country": "Iran",
+   "lat": 35.6892,
+   "lon": 51.389,
+   "pm25": 81.0,
+   "pm25Range": [
+    43.1,
+    155.7
+   ],
+   "pm25Cams24h": 59.4,
+   "pm25CamsNow": 26.7,
+   "aqi": 153,
+   "windKmh": 6.1,
+   "windFrom": "SW",
+   "breath": 116.9,
+   "observedAt": "2026-12-25T12:30",
+   "climate": {
+    "id": "tehran",
+    "warmedSince1980": 3.44,
+    "warmingBy2050": 2.63,
+    "warmingBy2050Range": [
+     2.31,
+     3.01
+    ],
+    "hotSeasonMaxNow": 37.3,
+    "hotSeasonMaxChangeSince1980": 1.3,
+    "hotSeasonMaxChangeBy2050": 2.85,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "mumbai",
+   "name": "Mumbai",
+   "country": "India",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "pm25": 91.4,
+   "pm25Range": [
+    48.7,
+    175.4
+   ],
+   "pm25Cams24h": 48.9,
+   "pm25CamsNow": 47.4,
+   "aqi": 136,
+   "windKmh": 9.6,
+   "windFrom": "WNW",
+   "breath": 107.8,
+   "observedAt": "2026-12-25T14:30",
+   "climate": {
+    "id": "mumbai",
+    "warmedSince1980": 0.35,
+    "warmingBy2050": 0.43,
+    "warmingBy2050Range": [
+     0.2,
+     0.64
+    ],
+    "hotSeasonMaxNow": 34.0,
+    "hotSeasonMaxChangeSince1980": 1.68,
+    "hotSeasonMaxChangeBy2050": 0.11,
+    "models": 3
+   },
+   "rain": {
+    "lat": 19.0,
+    "lon": 73.0,
+    "normalAnnualMm": 2964,
+    "normalMonsoonMm": 2797,
+    "normalWetDays": 89.7,
+    "annual2024Mm": 3779,
+    "anomaly2024Pct": 27.5,
+    "heavyDaysPerYearThen": 9.6,
+    "heavyDaysPerYearNow": 16.6
+   }
+  },
+  {
+   "id": "riyadh",
+   "name": "Riyadh",
+   "country": "Saudi Arabia",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "pm25": 54.5,
+   "pm25Range": [
+    28.8,
+    104.9
+   ],
+   "pm25Cams24h": 60.9,
+   "pm25CamsNow": 64.5,
+   "aqi": 301,
+   "windKmh": 1.9,
+   "windFrom": "NNE",
+   "breath": 95.7,
+   "observedAt": "2026-12-25T12:00",
+   "climate": {
+    "id": "riyadh",
+    "warmedSince1980": 1.84,
+    "warmingBy2050": 1.54,
+    "warmingBy2050Range": [
+     1.08,
+     1.83
+    ],
+    "hotSeasonMaxNow": 43.7,
+    "hotSeasonMaxChangeSince1980": 1.65,
+    "hotSeasonMaxChangeBy2050": 1.55,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "beijing",
+   "name": "Beijing",
+   "country": "China",
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "pm25": 87.4,
+   "pm25Range": [
+    46.6,
+    167.9
+   ],
+   "pm25Cams24h": 130.0,
+   "pm25CamsNow": 18.0,
+   "aqi": 215,
+   "windKmh": 12.4,
+   "windFrom": "NNW",
+   "breath": 87.4,
+   "observedAt": "2026-12-25T17:00",
+   "climate": {
+    "id": "beijing",
+    "warmedSince1980": 1.75,
+    "warmingBy2050": 1.53,
+    "warmingBy2050Range": [
+     0.79,
+     2.21
+    ],
+    "hotSeasonMaxNow": 31.9,
+    "hotSeasonMaxChangeSince1980": 0.13,
+    "hotSeasonMaxChangeBy2050": 1.87,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "lagos",
+   "name": "Lagos",
+   "country": "Nigeria",
+   "lat": 6.5244,
+   "lon": 3.3792,
+   "pm25": 62.0,
+   "pm25Range": [
+    32.9,
+    119.2
+   ],
+   "pm25Cams24h": 54.5,
+   "pm25CamsNow": 43.7,
+   "aqi": 148,
+   "windKmh": 6.9,
+   "windFrom": "SSW",
+   "breath": 85.7,
+   "observedAt": "2026-12-25T10:00",
+   "climate": {
+    "id": "lagos",
+    "warmedSince1980": 0.78,
+    "warmingBy2050": 0.74,
+    "warmingBy2050Range": [
+     -0.15,
+     1.3
+    ],
+    "hotSeasonMaxNow": 31.7,
+    "hotSeasonMaxChangeSince1980": 1.77,
+    "hotSeasonMaxChangeBy2050": 0.61,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "kabul",
+   "name": "Kabul",
+   "country": "Afghanistan",
+   "lat": 34.5553,
+   "lon": 69.2075,
+   "pm25": 42.4,
+   "pm25Range": [
+    22.3,
+    81.8
+   ],
+   "pm25Cams24h": 37.8,
+   "pm25CamsNow": 20.0,
+   "aqi": 107,
+   "windKmh": 3.2,
+   "windFrom": "S",
+   "breath": 70.3,
+   "observedAt": "2026-12-25T13:30",
+   "climate": {
+    "id": "kabul",
+    "warmedSince1980": -0.41,
+    "warmingBy2050": 2.7,
+    "warmingBy2050Range": [
+     2.24,
+     3.03
+    ],
+    "hotSeasonMaxNow": 32.4,
+    "hotSeasonMaxChangeSince1980": -0.38,
+    "hotSeasonMaxChangeBy2050": 2.81,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "country": "Egypt",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "pm25": 50.7,
+   "pm25Range": [
+    26.8,
+    97.7
+   ],
+   "pm25Cams24h": 94.7,
+   "pm25CamsNow": 32.5,
+   "aqi": 179,
+   "windKmh": 7.6,
+   "windFrom": "NNW",
+   "breath": 67.4,
+   "observedAt": "2026-12-25T11:00",
+   "climate": {
+    "id": "cairo",
+    "warmedSince1980": 1.99,
+    "warmingBy2050": 1.46,
+    "warmingBy2050Range": [
+     0.82,
+     2.15
+    ],
+    "hotSeasonMaxNow": 39.2,
+    "hotSeasonMaxChangeSince1980": 3.19,
+    "hotSeasonMaxChangeBy2050": 1.11,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "karachi",
+   "name": "Karachi",
+   "country": "Pakistan",
+   "lat": 24.8607,
+   "lon": 67.0011,
+   "pm25": 39.3,
+   "pm25Range": [
+    20.7,
+    75.9
+   ],
+   "pm25Cams24h": 32.6,
+   "pm25CamsNow": 20.5,
+   "aqi": 95,
+   "windKmh": 9.3,
+   "windFrom": "WNW",
+   "breath": 47.2,
+   "observedAt": "2026-12-25T14:00",
+   "climate": {
+    "id": "karachi",
+    "warmedSince1980": 0.27,
+    "warmingBy2050": 1.43,
+    "warmingBy2050Range": [
+     1.12,
+     1.62
+    ],
+    "hotSeasonMaxNow": 32.9,
+    "hotSeasonMaxChangeSince1980": 0.42,
+    "hotSeasonMaxChangeBy2050": 1.17,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "hanoi",
+   "name": "Hanoi",
+   "country": "Vietnam",
+   "lat": 21.0278,
+   "lon": 105.8342,
+   "pm25": 32.3,
+   "pm25Range": [
+    16.9,
+    62.6
+   ],
+   "pm25Cams24h": 21.2,
+   "pm25CamsNow": 18.9,
+   "aqi": 74,
+   "windKmh": 8.8,
+   "windFrom": "N",
+   "breath": 40.0,
+   "observedAt": "2026-12-25T16:00",
+   "climate": {
+    "id": "hanoi",
+    "warmedSince1980": 0.46,
+    "warmingBy2050": 1.2,
+    "warmingBy2050Range": [
+     0.59,
+     1.53
+    ],
+    "hotSeasonMaxNow": 33.3,
+    "hotSeasonMaxChangeSince1980": 0.46,
+    "hotSeasonMaxChangeBy2050": 1.4,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "country": "China",
+   "lat": 31.2304,
+   "lon": 121.4737,
+   "pm25": 38.3,
+   "pm25Range": [
+    20.1,
+    74.0
+   ],
+   "pm25Cams24h": 44.0,
+   "pm25CamsNow": 56.7,
+   "aqi": 125,
+   "windKmh": 15.1,
+   "windFrom": "N",
+   "breath": 38.3,
+   "observedAt": "2026-12-25T17:00",
+   "climate": {
+    "id": "shanghai",
+    "warmedSince1980": 1.5,
+    "warmingBy2050": 1.31,
+    "warmingBy2050Range": [
+     1.07,
+     1.54
+    ],
+    "hotSeasonMaxNow": 32.6,
+    "hotSeasonMaxChangeSince1980": 2.6,
+    "hotSeasonMaxChangeBy2050": 1.13,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "seoul",
+   "name": "Seoul",
+   "country": "South Korea",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "pm25": 38.2,
+   "pm25Range": [
+    20.1,
+    73.9
+   ],
+   "pm25Cams24h": 46.8,
+   "pm25CamsNow": 13.2,
+   "aqi": 137,
+   "windKmh": 13.0,
+   "windFrom": "NW",
+   "breath": 38.2,
+   "observedAt": "2026-12-25T18:00",
+   "climate": {
+    "id": "seoul",
+    "warmedSince1980": 1.22,
+    "warmingBy2050": 1.87,
+    "warmingBy2050Range": [
+     1.08,
+     2.89
+    ],
+    "hotSeasonMaxNow": 28.4,
+    "hotSeasonMaxChangeSince1980": 1.05,
+    "hotSeasonMaxChangeBy2050": 2.55,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "country": "Russia",
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "pm25": 26.4,
+   "pm25Range": [
+    13.8,
+    51.4
+   ],
+   "pm25Cams24h": 39.5,
+   "pm25CamsNow": 49.2,
+   "aqi": 109,
+   "windKmh": 6.1,
+   "windFrom": "SE",
+   "breath": 38.1,
+   "observedAt": "2026-12-25T12:00",
+   "climate": {
+    "id": "moscow",
+    "warmedSince1980": 1.97,
+    "warmingBy2050": 2.67,
+    "warmingBy2050Range": [
+     2.25,
+     3.41
+    ],
+    "hotSeasonMaxNow": 25.0,
+    "hotSeasonMaxChangeSince1980": 2.33,
+    "hotSeasonMaxChangeBy2050": 2.69,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "istanbul",
+   "name": "Istanbul",
+   "country": "Turkey",
+   "lat": 41.0082,
+   "lon": 28.9784,
+   "pm25": 23.4,
+   "pm25Range": [
+    12.1,
+    45.5
+   ],
+   "pm25Cams24h": 35.5,
+   "pm25CamsNow": 10.5,
+   "aqi": 102,
+   "windKmh": 7.9,
+   "windFrom": "NNW",
+   "breath": 30.6,
+   "observedAt": "2026-12-25T12:00",
+   "climate": {
+    "id": "istanbul",
+    "warmedSince1980": 1.13,
+    "warmingBy2050": 1.3,
+    "warmingBy2050Range": [
+     0.63,
+     2.14
+    ],
+    "hotSeasonMaxNow": 29.2,
+    "hotSeasonMaxChangeSince1980": 3.02,
+    "hotSeasonMaxChangeBy2050": 1.2,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "country": "Chile",
+   "lat": -33.4489,
+   "lon": -70.6693,
+   "pm25": 17.8,
+   "pm25Range": [
+    9.1,
+    34.8
+   ],
+   "pm25Cams24h": 15.7,
+   "pm25CamsNow": 13.0,
+   "aqi": 63,
+   "windKmh": 3.5,
+   "windFrom": "WSW",
+   "breath": 29.1,
+   "observedAt": "2026-12-25T06:00",
+   "climate": {
+    "id": "santiago",
+    "warmedSince1980": 1.41,
+    "warmingBy2050": 0.85,
+    "warmingBy2050Range": [
+     0.06,
+     1.26
+    ],
+    "hotSeasonMaxNow": 30.0,
+    "hotSeasonMaxChangeSince1980": 2.69,
+    "hotSeasonMaxChangeBy2050": 2.15,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "country": "Japan",
+   "lat": 35.6762,
+   "lon": 139.6503,
+   "pm25": 17.2,
+   "pm25Range": [
+    8.8,
+    33.8
+   ],
+   "pm25Cams24h": 27.7,
+   "pm25CamsNow": 22.9,
+   "aqi": 89,
+   "windKmh": 4.3,
+   "windFrom": "NNW",
+   "breath": 27.2,
+   "observedAt": "2026-12-25T18:00",
+   "climate": {
+    "id": "tokyo",
+    "warmedSince1980": 1.95,
+    "warmingBy2050": 1.23,
+    "warmingBy2050Range": [
+     0.58,
+     2.02
+    ],
+    "hotSeasonMaxNow": 30.1,
+    "hotSeasonMaxChangeSince1980": 3.96,
+    "hotSeasonMaxChangeBy2050": 1.2,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "dubai",
+   "name": "Dubai",
+   "country": "UAE",
+   "lat": 25.2048,
+   "lon": 55.2708,
+   "pm25": 23.8,
+   "pm25Range": [
+    12.3,
+    46.3
+   ],
+   "pm25Cams24h": 25.4,
+   "pm25CamsNow": 23.1,
+   "aqi": 81,
+   "windKmh": 10.3,
+   "windFrom": "NNE",
+   "breath": 26.8,
+   "observedAt": "2026-12-25T13:00",
+   "climate": {
+    "id": "dubai",
+    "warmedSince1980": 0.92,
+    "warmingBy2050": 1.71,
+    "warmingBy2050Range": [
+     1.49,
+     1.89
+    ],
+    "hotSeasonMaxNow": 41.3,
+    "hotSeasonMaxChangeSince1980": 0.46,
+    "hotSeasonMaxChangeBy2050": 1.63,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "mexicocity",
+   "name": "Mexico City",
+   "country": "Mexico",
+   "lat": 19.4326,
+   "lon": -99.1332,
+   "pm25": 16.1,
+   "pm25Range": [
+    8.2,
+    31.7
+   ],
+   "pm25Cams24h": 17.3,
+   "pm25CamsNow": 16.8,
+   "aqi": 66,
+   "windKmh": 3.8,
+   "windFrom": "NNW",
+   "breath": 26.0,
+   "observedAt": "2026-12-25T03:00",
+   "climate": {
+    "id": "mexicocity",
+    "warmedSince1980": 1.74,
+    "warmingBy2050": 1.43,
+    "warmingBy2050Range": [
+     0.91,
+     2.35
+    ],
+    "hotSeasonMaxNow": 28.2,
+    "hotSeasonMaxChangeSince1980": 4.26,
+    "hotSeasonMaxChangeBy2050": 2.02,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "bangkok",
+   "name": "Bangkok",
+   "country": "Thailand",
+   "lat": 13.7563,
+   "lon": 100.5018,
+   "pm25": 22.5,
+   "pm25Range": [
+    11.7,
+    43.9
+   ],
+   "pm25Cams24h": 21.9,
+   "pm25CamsNow": 13.7,
+   "aqi": 77,
+   "windKmh": 10.0,
+   "windFrom": "NE",
+   "breath": 25.9,
+   "observedAt": "2026-12-25T16:00",
+   "climate": {
+    "id": "bangkok",
+    "warmedSince1980": 0.39,
+    "warmingBy2050": 0.67,
+    "warmingBy2050Range": [
+     0.1,
+     1.24
+    ],
+    "hotSeasonMaxNow": 34.3,
+    "hotSeasonMaxChangeSince1980": -0.33,
+    "hotSeasonMaxChangeBy2050": -1.08,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "bogota",
+   "name": "Bogota",
+   "country": "Colombia",
+   "lat": 4.711,
+   "lon": -74.0721,
+   "pm25": 13.7,
+   "pm25Range": [
+    6.9,
+    27.0
+   ],
+   "pm25Cams24h": 22.0,
+   "pm25CamsNow": 21.9,
+   "aqi": 74,
+   "windKmh": 2.2,
+   "windFrom": "NE",
+   "breath": 23.7,
+   "observedAt": "2026-12-25T04:00",
+   "climate": {
+    "id": "bogota",
+    "warmedSince1980": -1.04,
+    "warmingBy2050": 1.03,
+    "warmingBy2050Range": [
+     0.85,
+     1.13
+    ],
+    "hotSeasonMaxNow": 20.0,
+    "hotSeasonMaxChangeSince1980": 1.66,
+    "hotSeasonMaxChangeBy2050": 0.75,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "manila",
+   "name": "Manila",
+   "country": "Philippines",
+   "lat": 14.5995,
+   "lon": 120.9842,
+   "pm25": 13.5,
+   "pm25Range": [
+    6.8,
+    26.7
+   ],
+   "pm25Cams24h": 10.5,
+   "pm25CamsNow": 16.8,
+   "aqi": 52,
+   "windKmh": 2.3,
+   "windFrom": "WSW",
+   "breath": 23.3,
+   "observedAt": "2026-12-25T17:00",
+   "climate": {
+    "id": "manila",
+    "warmedSince1980": 0.95,
+    "warmingBy2050": 0.37,
+    "warmingBy2050Range": [
+     -0.02,
+     0.64
+    ],
+    "hotSeasonMaxNow": 32.9,
+    "hotSeasonMaxChangeSince1980": 0.3,
+    "hotSeasonMaxChangeBy2050": -0.29,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "country": "Spain",
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "pm25": 11.1,
+   "pm25Range": [
+    5.5,
+    22.1
+   ],
+   "pm25Cams24h": 17.8,
+   "pm25CamsNow": 14.2,
+   "aqi": 67,
+   "windKmh": 1.3,
+   "windFrom": "NW",
+   "breath": 20.0,
+   "observedAt": "2026-12-25T10:00",
+   "climate": {
+    "id": "madrid",
+    "warmedSince1980": 2.34,
+    "warmingBy2050": 1.69,
+    "warmingBy2050Range": [
+     1.36,
+     2.17
+    ],
+    "hotSeasonMaxNow": 35.1,
+    "hotSeasonMaxChangeSince1980": 4.37,
+    "hotSeasonMaxChangeBy2050": 2.03,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "jakarta",
+   "name": "Jakarta",
+   "country": "Indonesia",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "pm25": 17.2,
+   "pm25Range": [
+    8.8,
+    33.8
+   ],
+   "pm25Cams24h": 43.6,
+   "pm25CamsNow": 28.2,
+   "aqi": 120,
+   "windKmh": 10.2,
+   "windFrom": "WSW",
+   "breath": 19.6,
+   "observedAt": "2026-12-25T16:00",
+   "climate": {
+    "id": "jakarta",
+    "warmedSince1980": 1.07,
+    "warmingBy2050": 0.79,
+    "warmingBy2050Range": [
+     0.59,
+     1.15
+    ],
+    "hotSeasonMaxNow": 32.9,
+    "hotSeasonMaxChangeSince1980": 2.15,
+    "hotSeasonMaxChangeBy2050": 1.41,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "saopaulo",
+   "name": "Sao Paulo",
+   "country": "Brazil",
+   "lat": -23.5558,
+   "lon": -46.6396,
+   "pm25": 11.9,
+   "pm25Range": [
+    5.9,
+    23.6
+   ],
+   "pm25Cams24h": 21.4,
+   "pm25CamsNow": 36.2,
+   "aqi": 73,
+   "windKmh": 3.5,
+   "windFrom": "NW",
+   "breath": 19.4,
+   "observedAt": "2026-12-25T06:00",
+   "climate": {
+    "id": "saopaulo",
+    "warmedSince1980": 1.1,
+    "warmingBy2050": 1.2,
+    "warmingBy2050Range": [
+     0.97,
+     1.4
+    ],
+    "hotSeasonMaxNow": 27.2,
+    "hotSeasonMaxChangeSince1980": 2.96,
+    "hotSeasonMaxChangeBy2050": 1.0,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "country": "Germany",
+   "lat": 52.52,
+   "lon": 13.405,
+   "pm25": 12.3,
+   "pm25Range": [
+    6.1,
+    24.4
+   ],
+   "pm25Cams24h": 6.9,
+   "pm25CamsNow": 13.5,
+   "aqi": 36,
+   "windKmh": 4.7,
+   "windFrom": "SSE",
+   "breath": 19.0,
+   "observedAt": "2026-12-25T10:00",
+   "climate": {
+    "id": "berlin",
+    "warmedSince1980": 2.26,
+    "warmingBy2050": 1.45,
+    "warmingBy2050Range": [
+     0.2,
+     2.18
+    ],
+    "hotSeasonMaxNow": 25.4,
+    "hotSeasonMaxChangeSince1980": 3.06,
+    "hotSeasonMaxChangeBy2050": 0.33,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "lima",
+   "name": "Lima",
+   "country": "Peru",
+   "lat": -12.0464,
+   "lon": -77.0428,
+   "pm25": 18.6,
+   "pm25Range": [
+    9.5,
+    36.4
+   ],
+   "pm25Cams24h": 9.8,
+   "pm25CamsNow": 8.1,
+   "aqi": 52,
+   "windKmh": 13.8,
+   "windFrom": "SE",
+   "breath": 18.6,
+   "observedAt": "2026-12-25T04:00",
+   "climate": {
+    "id": "lima",
+    "warmedSince1980": -2.03,
+    "warmingBy2050": 1.2,
+    "warmingBy2050Range": [
+     1.06,
+     1.28
+    ],
+    "hotSeasonMaxNow": 23.6,
+    "hotSeasonMaxChangeSince1980": -2.11,
+    "hotSeasonMaxChangeBy2050": 1.06,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "country": "France",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "pm25": 11.3,
+   "pm25Range": [
+    5.6,
+    22.5
+   ],
+   "pm25Cams24h": 8.0,
+   "pm25CamsNow": 8.8,
+   "aqi": 44,
+   "windKmh": 5.5,
+   "windFrom": "SSW",
+   "breath": 16.8,
+   "observedAt": "2026-12-25T10:00",
+   "climate": {
+    "id": "paris",
+    "warmedSince1980": 1.8,
+    "warmingBy2050": 1.65,
+    "warmingBy2050Range": [
+     0.07,
+     2.56
+    ],
+    "hotSeasonMaxNow": 26.1,
+    "hotSeasonMaxChangeSince1980": 2.97,
+    "hotSeasonMaxChangeBy2050": 1.31,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "country": "Singapore",
+   "lat": 1.3521,
+   "lon": 103.8198,
+   "pm25": 12.6,
+   "pm25Range": [
+    6.3,
+    25.0
+   ],
+   "pm25Cams24h": 12.1,
+   "pm25CamsNow": 10.5,
+   "aqi": 57,
+   "windKmh": 8.2,
+   "windFrom": "NNE",
+   "breath": 16.2,
+   "observedAt": "2026-12-25T17:00",
+   "climate": {
+    "id": "singapore",
+    "warmedSince1980": 0.14,
+    "warmingBy2050": 0.62,
+    "warmingBy2050Range": [
+     0.37,
+     0.85
+    ],
+    "hotSeasonMaxNow": 30.3,
+    "hotSeasonMaxChangeSince1980": 0.97,
+    "hotSeasonMaxChangeBy2050": 0.16,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "nairobi",
+   "name": "Nairobi",
+   "country": "Kenya",
+   "lat": -1.2921,
+   "lon": 36.8219,
+   "pm25": 11.2,
+   "pm25Range": [
+    5.6,
+    22.4
+   ],
+   "pm25Cams24h": 7.2,
+   "pm25CamsNow": 6.5,
+   "aqi": 42,
+   "windKmh": 15.6,
+   "windFrom": "NE",
+   "breath": 11.2,
+   "observedAt": "2026-12-25T12:00",
+   "climate": {
+    "id": "nairobi",
+    "warmedSince1980": 0.15,
+    "warmingBy2050": 1.11,
+    "warmingBy2050Range": [
+     0.6,
+     1.62
+    ],
+    "hotSeasonMaxNow": 26.8,
+    "hotSeasonMaxChangeSince1980": 2.47,
+    "hotSeasonMaxChangeBy2050": 1.15,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "losangeles",
+   "name": "Los Angeles",
+   "country": "USA",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "pm25": 8.5,
+   "pm25Range": [
+    4.1,
+    17.2
+   ],
+   "pm25Cams24h": 17.6,
+   "pm25CamsNow": 27.2,
+   "aqi": 66,
+   "windKmh": 9.5,
+   "windFrom": "NE",
+   "breath": 10.1,
+   "observedAt": "2026-12-25T01:00",
+   "climate": {
+    "id": "losangeles",
+    "warmedSince1980": -0.28,
+    "warmingBy2050": 1.38,
+    "warmingBy2050Range": [
+     0.84,
+     2.03
+    ],
+    "hotSeasonMaxNow": 31.3,
+    "hotSeasonMaxChangeSince1980": -2.15,
+    "hotSeasonMaxChangeBy2050": 1.48,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "country": "South Africa",
+   "lat": -26.2041,
+   "lon": 28.0473,
+   "pm25": 6.8,
+   "pm25Range": [
+    3.2,
+    14.0
+   ],
+   "pm25Cams24h": 10.1,
+   "pm25CamsNow": 13.4,
+   "aqi": 52,
+   "windKmh": 14.1,
+   "windFrom": "NNW",
+   "breath": 6.8,
+   "observedAt": "2026-12-25T11:00",
+   "climate": {
+    "id": "johannesburg",
+    "warmedSince1980": 0.41,
+    "warmingBy2050": 1.2,
+    "warmingBy2050Range": [
+     0.89,
+     1.49
+    ],
+    "hotSeasonMaxNow": 24.8,
+    "hotSeasonMaxChangeSince1980": -0.18,
+    "hotSeasonMaxChangeBy2050": 1.89,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "country": "UK",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "pm25": 5.6,
+   "pm25Range": [
+    2.5,
+    11.6
+   ],
+   "pm25Cams24h": 4.7,
+   "pm25CamsNow": 4.9,
+   "aqi": 26,
+   "windKmh": 14.4,
+   "windFrom": "WSW",
+   "breath": 5.6,
+   "observedAt": "2026-12-25T09:00",
+   "climate": {
+    "id": "london",
+    "warmedSince1980": 1.53,
+    "warmingBy2050": 1.33,
+    "warmingBy2050Range": [
+     0.26,
+     1.88
+    ],
+    "hotSeasonMaxNow": 23.3,
+    "hotSeasonMaxChangeSince1980": 1.93,
+    "hotSeasonMaxChangeBy2050": 0.87,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "country": "USA",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "pm25": 3.0,
+   "pm25Range": [
+    1.1,
+    6.6
+   ],
+   "pm25Cams24h": 4.8,
+   "pm25CamsNow": 2.5,
+   "aqi": 27,
+   "windKmh": 19.1,
+   "windFrom": "WNW",
+   "breath": 3.0,
+   "observedAt": "2026-12-25T04:00",
+   "climate": {
+    "id": "newyork",
+    "warmedSince1980": 2.5,
+    "warmingBy2050": 2.08,
+    "warmingBy2050Range": [
+     1.14,
+     2.57
+    ],
+    "hotSeasonMaxNow": 30.1,
+    "hotSeasonMaxChangeSince1980": -0.21,
+    "hotSeasonMaxChangeBy2050": 0.8,
+    "models": 3
+   },
+   "rain": null
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "country": "Australia",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "pm25": 2.8,
+   "pm25Range": [
+    1.0,
+    6.2
+   ],
+   "pm25Cams24h": 5.7,
+   "pm25CamsNow": 2.0,
+   "aqi": 33,
+   "windKmh": 35.3,
+   "windFrom": "SSW",
+   "breath": 2.8,
+   "observedAt": "2026-12-25T20:00",
+   "climate": {
+    "id": "sydney",
+    "warmedSince1980": -0.22,
+    "warmingBy2050": 0.74,
+    "warmingBy2050Range": [
+     0.3,
+     0.99
+    ],
+    "hotSeasonMaxNow": 25.8,
+    "hotSeasonMaxChangeSince1980": 0.0,
+    "hotSeasonMaxChangeBy2050": -0.2,
+    "models": 3
+   },
+   "rain": null
+  }
+ ]
+}

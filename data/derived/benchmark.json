@@ -1,0 +1,134 @@
+{
+ "rows": 13506,
+ "stations": 592,
+ "blocks": 98,
+ "years": [
+  2024
+ ],
+ "regions": {
+  "Africa & Middle East": 30,
+  "East & SE Asia / Oceania": 84,
+  "Europe": 155,
+  "Latin America": 32,
+  "North America": 278,
+  "South Asia": 13
+ },
+ "tests": {
+  "unseen_station": {
+   "rows": 13506,
+   "raw_cams": {
+    "rmse": 17.5,
+    "mae": 6.41,
+    "bias": -2.13,
+    "r2": 0.343,
+    "within_50pct": 0.566
+   },
+   "linear_bias_fix": {
+    "rmse": 19.1,
+    "mae": 6.43,
+    "bias": -3.07,
+    "r2": 0.218,
+    "within_50pct": 0.578
+   },
+   "blind_spot_model": {
+    "rmse": 16.19,
+    "mae": 5.15,
+    "bias": -1.88,
+    "r2": 0.437,
+    "within_50pct": 0.698
+   },
+   "by_region": {
+    "Africa & Middle East": {
+     "stations": 30,
+     "raw_cams_rmse": 23.67,
+     "model_rmse": 20.61
+    },
+    "East & SE Asia / Oceania": {
+     "stations": 84,
+     "raw_cams_rmse": 15.76,
+     "model_rmse": 13.88
+    },
+    "Europe": {
+     "stations": 155,
+     "raw_cams_rmse": 19.89,
+     "model_rmse": 19.68
+    },
+    "Latin America": {
+     "stations": 32,
+     "raw_cams_rmse": 27.69,
+     "model_rmse": 24.45
+    },
+    "North America": {
+     "stations": 278,
+     "raw_cams_rmse": 6.76,
+     "model_rmse": 5.54
+    },
+    "South Asia": {
+     "stations": 13,
+     "raw_cams_rmse": 66.97,
+     "model_rmse": 62.87
+    }
+   }
+  },
+  "blind_region": {
+   "rows": 13506,
+   "raw_cams": {
+    "rmse": 17.5,
+    "mae": 6.41,
+    "bias": -2.13,
+    "r2": 0.343,
+    "within_50pct": 0.566
+   },
+   "linear_bias_fix": {
+    "rmse": 19.06,
+    "mae": 6.47,
+    "bias": -3.1,
+    "r2": 0.22,
+    "within_50pct": 0.572
+   },
+   "blind_spot_model": {
+    "rmse": 16.09,
+    "mae": 5.55,
+    "bias": -1.87,
+    "r2": 0.445,
+    "within_50pct": 0.653
+   },
+   "by_region": {
+    "Africa & Middle East": {
+     "stations": 30,
+     "raw_cams_rmse": 23.67,
+     "model_rmse": 24.21
+    },
+    "East & SE Asia / Oceania": {
+     "stations": 84,
+     "raw_cams_rmse": 15.76,
+     "model_rmse": 11.88
+    },
+    "Europe": {
+     "stations": 155,
+     "raw_cams_rmse": 19.89,
+     "model_rmse": 19.67
+    },
+    "Latin America": {
+     "stations": 32,
+     "raw_cams_rmse": 27.69,
+     "model_rmse": 25.74
+    },
+    "North America": {
+     "stations": 278,
+     "raw_cams_rmse": 6.76,
+     "model_rmse": 6.23
+    },
+    "South Asia": {
+     "stations": 13,
+     "raw_cams_rmse": 66.97,
+     "model_rmse": 58.53
+    }
+   }
+  }
+ },
+ "interval_log": {
+  "q10": -0.62,
+  "q90": 0.647
+ }
+}

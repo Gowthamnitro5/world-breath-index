@@ -1,0 +1,57 @@
+name: Refresh and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 1 * * *" # daily, 06:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install
+        run: |
+          bun install --frozen-lockfile
+          cd pipeline && uv sync --frozen
+
+      - name: Test pipeline
+        run: cd pipeline && uv run pytest -q tests
+
+      # Today's corrected readings. If Open-Meteo is down, the committed
+      # snapshot ships instead and the site says when it was taken.
+      - name: Refresh live readings
+        run: cd pipeline && (uv run python -m wbi.cli live || echo "::warning::live refresh failed; deploying committed snapshot")
+
+      - name: Build
+        run: bun run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
