@@ -7,17 +7,20 @@ function asList(payload) {
 export async function loadAirForecast(cities) {
   const lats = cities.map((city) => city.lat).join(",");
   const lons = cities.map((city) => city.lon).join(",");
-  const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}&hourly=pm2_5,us_aqi&forecast_days=2&timezone=auto`;
+  const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}&hourly=pm2_5,us_aqi&current=pm2_5&forecast_days=2&timezone=auto`;
   const res = await fetch(url);
   if (!res.ok) throw new Error("Air forecast did not load.");
   const rows = asList(await res.json());
   return cities.map((city, index) => {
     const hourly = rows[index]?.hourly;
     if (!hourly?.time?.length) return { ...city, forecast: null };
-    const hours = hourly.time.slice(0, 24).map((time, i) => ({
+    // Hourly data starts at local midnight; begin at the current hour instead.
+    const nowHour = rows[index]?.current?.time?.slice(0, 13);
+    const start = Math.max(0, hourly.time.findIndex((time) => time.slice(0, 13) >= (nowHour ?? "")));
+    const hours = hourly.time.slice(start, start + 25).map((time, i) => ({
       time,
-      pm25: hourly.pm2_5[i],
-      aqi: hourly.us_aqi[i],
+      pm25: hourly.pm2_5[start + i],
+      aqi: hourly.us_aqi[start + i],
     })).filter((hour) => hour.pm25 != null);
     const later = hours.at(-1) ?? hours[0];
     const peak = hours.reduce((best, hour) => (hour.pm25 > best.pm25 ? hour : best), hours[0]);
@@ -43,5 +46,6 @@ export function forecastText(city) {
   const forecast = city.forecast;
   if (!forecast || forecast.change == null) return "24-hour forecast unavailable";
   const direction = forecast.change > 4 ? "worse" : forecast.change < -4 ? "better" : "about the same";
-  return `In 24 hours PM2.5 is ${forecast.laterPm25.toFixed(0)} µg/m³, ${direction} than now. Peak ${forecast.peakPm25.toFixed(0)} µg/m³.`;
+  // Raw CAMS model forecast: compared only with itself, never the corrected value.
+  return `CAMS model forecast: ${direction} than now in 24 hours (${forecast.laterPm25.toFixed(0)} µg/m³, uncorrected).`;
 }

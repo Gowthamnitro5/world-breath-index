@@ -178,9 +178,9 @@ export function createScene(canvas) {
 
   const puffGeo = new THREE.SphereGeometry(0.2, 10, 10);
   const puffMats = {
-    fire: new THREE.MeshBasicMaterial({ color: 0xff8a4c, transparent: true, opacity: 0.38, depthWrite: false }),
-    industry: new THREE.MeshBasicMaterial({ color: 0xe6d3a3, transparent: true, opacity: 0.32, depthWrite: false }),
-    traffic: new THREE.MeshBasicMaterial({ color: 0xe8e0d2, transparent: true, opacity: 0.28, depthWrite: false }),
+    fire: new THREE.MeshBasicMaterial({ color: 0xff8a4c, transparent: true, opacity: 0.22, depthWrite: false }),
+    industry: new THREE.MeshBasicMaterial({ color: 0xe6d3a3, transparent: true, opacity: 0.16, depthWrite: false }),
+    traffic: new THREE.MeshBasicMaterial({ color: 0xe8e0d2, transparent: true, opacity: 0.14, depthWrite: false }),
   };
 
   function labPoint(city, lat, lon, scale) {
@@ -662,7 +662,8 @@ export function createScene(canvas) {
 
   function attachPuff(puff) {
     if (puff.mesh) return;
-    puff.mesh = new THREE.Mesh(puffGeo, puffMats[puff.kind].clone());
+    // Shared per-kind materials: cloning per puff leaked ~15 materials a second.
+    puff.mesh = new THREE.Mesh(puffGeo, puffMats[puff.kind]);
     airGroup.add(puff.mesh);
   }
 
@@ -671,16 +672,15 @@ export function createScene(canvas) {
       attachPuff(puff);
       const p = puff.body.translation();
       puff.mesh.position.set(p.x, p.y, p.z);
-      const fade = Math.max(0.2, 1 - puff.age / 16);
-      puff.mesh.scale.setScalar(Math.min(2.8, 1.2 + puff.age * 0.16));
-      puff.mesh.material.opacity = 0.16 + fade * 0.28;
+      puff.mesh.scale.setScalar(Math.min(1.9, 0.7 + puff.age * 0.1));
     }
   }
 
   function setHaze(load, pm25) {
     const t = Math.min(1, load / 10);
-    hazeDome.scale.setScalar(0.9 + t * 1.4 + pm25 / 220);
-    hazeDome.material.opacity = 0.1 + t * 0.28;
+    // Capped so the dome stays inside the city instead of filling the camera.
+    hazeDome.scale.setScalar(0.9 + t * 0.5 + Math.min(pm25, 250) / 500);
+    hazeDome.material.opacity = 0.05 + t * 0.15;
   }
 
   function pointerFromEvent(event) {

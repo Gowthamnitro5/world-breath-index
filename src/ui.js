@@ -56,6 +56,13 @@ export function createUi({ onCity, onOpenCity, onWaterBody, onToggle, onShare, o
     });
   });
 
+  // Lab smoke comes from mapped features near the city (OSM roads and
+  // industry, FIRMS fires), not a measured source split.
+  function nearby(active) {
+    const names = { traffic: "roads", industry: "industry", fire: "fires" };
+    return active.map((kind) => names[kind] ?? kind).join(", ");
+  }
+
   function setStatus(text) {
     status.textContent = text;
   }
@@ -432,7 +439,7 @@ export function createUi({ onCity, onOpenCity, onWaterBody, onToggle, onShare, o
         <div><dt>PM2.5</dt><dd>${range}</dd></div>
         <div><dt>US AQI</dt><dd>${city.aqi ?? "—"}</dd></div>
         <div><dt>Downwind</dt><dd>${path.length ? path.map((row) => row.city.name).join(", ") : "open air"}</dd></div>
-        <div><dt>In 24 hours</dt><dd>${city.forecast?.laterPm25 != null ? `${city.forecast.laterPm25.toFixed(0)} µg/m³` : "—"}</dd></div>
+        <div><dt>CAMS in 24 h</dt><dd>${city.forecast?.laterPm25 != null ? `${city.forecast.laterPm25.toFixed(0)} µg/m³` : "—"}</dd></div>
         ${mode === "lab" ? `<div><dt>H3 zones</dt><dd>${extra.zoneCount ?? 0}</dd></div>` : ""}
         ${mode === "lab" ? `<div><dt>Real buildings</dt><dd>${extra.buildingCount ? extra.buildingCount.toLocaleString() : "not mapped"}</dd></div>` : ""}
         ${mode === "lab" ? `<div><dt>Traffic roads</dt><dd>${extra.roadCount ?? 0}</dd></div>` : ""}
@@ -451,15 +458,15 @@ export function createUi({ onCity, onOpenCity, onWaterBody, onToggle, onShare, o
       if (mode === "world") {
         const next = path[0]?.city;
         const tomorrow = city.forecast?.laterPm25 != null
-          ? `In 24 hours it looks ${city.forecast.change < -4 ? "better" : city.forecast.change > 4 ? "worse" : "about the same"}, at ${city.forecast.laterPm25.toFixed(0)} µg/m³.`
+          ? `The CAMS model expects ${city.forecast.change < -4 ? "cleaner" : city.forecast.change > 4 ? "dirtier" : "similar"} air in 24 hours.`
           : "";
         story.textContent = next
           ? `${city.name} trapped air is ${city.breath.toFixed(0)}. Wind from ${city.windFrom} is carrying it toward ${next.name}. ${tomorrow}`
           : `${city.name} trapped air is ${city.breath.toFixed(0)}. ${tomorrow}`;
       } else if (city.windKmh < 4) {
-        story.textContent = `${city.name} is stagnant. ${active.join(", ") || "No sources"} are sitting in the bowl. ${forecastText(city)}`;
+        story.textContent = `${city.name} is stagnant: smoke from nearby ${nearby(active) || "sources"} sits in the bowl. ${forecastText(city)}`;
       } else {
-        story.textContent = `Wind from ${city.windFrom} is carrying ${active.join(", ") || "no"} smoke across ${city.name}. ${forecastText(city)}`;
+        story.textContent = `Wind from ${city.windFrom} moves smoke from nearby ${nearby(active) || "sources"} across ${city.name}. ${forecastText(city)}`;
       }
     }
 

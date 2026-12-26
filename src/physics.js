@@ -1,7 +1,10 @@
 import RAPIER from "@dimforge/rapier3d-compat";
 import { windVector } from "./geo.js";
 
-const MAX_PUFFS = 260;
+const MAX_PUFFS = 240;
+// One puff every SPAWN_EVERY seconds keeps each puff alive ~14 s at the cap,
+// long enough for still air to visibly fill the bowl.
+const SPAWN_EVERY = 0.06;
 
 export async function createPhysics() {
   await RAPIER.init();
@@ -63,21 +66,26 @@ function spawnPuff(state, source) {
 export function stepPhysics(state, dt, city, sources, mapped = []) {
   const points = sourcePoints(city, sources, mapped);
   state.spawnClock += dt;
-  if (state.spawnClock > 0.02 && points.length) {
+  if (state.spawnClock > SPAWN_EVERY && points.length) {
     state.spawnClock = 0;
     const source = points[Math.floor(Math.random() * points.length)];
     state.puffs.push(spawnPuff(state, source));
-    state.puffs.push(spawnPuff(state, source));
-    state.puffs.push(spawnPuff(state, source));
   }
 
+  // Steer each puff's velocity toward the wind drift. Puffs are nearly
+  // massless, so forces would fling them out of view. Still air
+  // (stagnation -> 1) barely carries smoke away, so it piles up in the bowl.
   const wind = windVector(city.windFrom, city.windKmh);
-  const stagnant = city.windKmh < 3.2 ? 0.35 : 0.85;
+  const stagnation = Math.min(1, Math.max(0, (12 - city.windKmh) / 12));
+  const carry = 1 - 0.8 * stagnation;
+  const rise = 0.22 - 0.14 * stagnation;
   for (const puff of state.puffs) {
+    const v = puff.body.linvel();
+    const ease = Math.min(1, dt * 2);
     puff.body.setLinvel({
-      x: wind.x * stagnant + (Math.random() - 0.5) * 0.08,
-      y: 0.28 + Math.random() * 0.08,
-      z: wind.z * stagnant + (Math.random() - 0.5) * 0.08,
+      x: v.x + (wind.x * carry + (Math.random() - 0.5) * 0.06 - v.x) * ease,
+      y: v.y + (rise + Math.random() * 0.04 - v.y) * ease,
+      z: v.z + (wind.z * carry + (Math.random() - 0.5) * 0.06 - v.z) * ease,
     }, true);
     puff.age += dt;
   }
