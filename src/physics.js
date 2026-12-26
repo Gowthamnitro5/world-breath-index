@@ -1,7 +1,7 @@
 import RAPIER from "@dimforge/rapier3d-compat";
 import { windVector } from "./geo.js";
 
-const MAX_PUFFS = 180;
+const MAX_PUFFS = 260;
 
 export async function createPhysics() {
   await RAPIER.init();
@@ -12,7 +12,17 @@ export async function createPhysics() {
   return { world, puffs: [], spawnClock: 0 };
 }
 
-function sourcePoints(city, sources) {
+function sourcePoints(city, sources, mapped = []) {
+  if (mapped.length) {
+    return mapped
+      .filter((point) => sources[point.kind])
+      .map((point) => ({
+        kind: point.kind,
+        x: point.x,
+        z: point.z,
+        lift: point.kind === "fire" ? 1.05 : point.kind === "industry" ? 0.7 : 0.35,
+      }));
+  }
   const points = [];
   if (sources.traffic) {
     points.push({ kind: "traffic", x: 0, z: 0, lift: 0.35 });
@@ -43,30 +53,31 @@ function spawnPuff(state, source) {
   const body = state.world.createRigidBody(
     RAPIER.RigidBodyDesc.dynamic()
       .setTranslation(source.x + (Math.random() - 0.5) * 0.18, source.lift, source.z + (Math.random() - 0.5) * 0.18)
-      .setLinearDamping(0.35)
+      .setLinearDamping(0.85)
       .setAngularDamping(0.8),
   );
   state.world.createCollider(RAPIER.ColliderDesc.ball(0.08).setDensity(0.18).setRestitution(0.05), body);
   return { body, kind: source.kind, age: 0, mesh: null };
 }
 
-export function stepPhysics(state, dt, city, sources) {
-  const points = sourcePoints(city, sources);
+export function stepPhysics(state, dt, city, sources, mapped = []) {
+  const points = sourcePoints(city, sources, mapped);
   state.spawnClock += dt;
-  if (state.spawnClock > 0.035 && points.length) {
+  if (state.spawnClock > 0.02 && points.length) {
     state.spawnClock = 0;
     const source = points[Math.floor(Math.random() * points.length)];
+    state.puffs.push(spawnPuff(state, source));
+    state.puffs.push(spawnPuff(state, source));
     state.puffs.push(spawnPuff(state, source));
   }
 
   const wind = windVector(city.windFrom, city.windKmh);
-  const stagnant = city.windKmh < 3.2 ? 0.35 : 1;
+  const stagnant = city.windKmh < 3.2 ? 0.35 : 0.85;
   for (const puff of state.puffs) {
-    puff.body.resetForces(true);
-    puff.body.addForce({
-      x: wind.x * stagnant * 0.55,
-      y: 0.22 + Math.random() * 0.05,
-      z: wind.z * stagnant * 0.55,
+    puff.body.setLinvel({
+      x: wind.x * stagnant + (Math.random() - 0.5) * 0.08,
+      y: 0.28 + Math.random() * 0.08,
+      z: wind.z * stagnant + (Math.random() - 0.5) * 0.08,
     }, true);
     puff.age += dt;
   }
@@ -74,7 +85,7 @@ export function stepPhysics(state, dt, city, sources) {
   state.world.step();
   state.puffs = state.puffs.filter((puff) => {
     const p = puff.body.translation();
-    const dead = puff.age > 12 || p.y < -0.2 || p.y > 4.5 || Math.hypot(p.x, p.z) > 9;
+    const dead = puff.age > 16 || p.y < -0.2 || p.y > 5.2 || Math.hypot(p.x, p.z) > 8;
     if (dead) {
       state.world.removeRigidBody(puff.body);
       puff.mesh?.parent?.remove(puff.mesh);
@@ -89,6 +100,17 @@ export function resetPuffs(state) {
     puff.mesh?.parent?.remove(puff.mesh);
   }
   state.puffs = [];
+  state.spawnClock = 0;
+}
+
+export function seedPuffs(state, city, sources, mapped = [], count = 70) {
+  const points = sourcePoints(city, sources, mapped);
+  if (!points.length) return;
+  for (let i = 0; i < count; i += 1) {
+    const puff = spawnPuff(state, points[i % points.length]);
+    puff.age = Math.random() * 6;
+    state.puffs.push(puff);
+  }
 }
 
 export function cityLoad(state) {

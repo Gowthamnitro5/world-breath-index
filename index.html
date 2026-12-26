@@ -14,37 +14,103 @@
   <body>
     <div id="app">
       <canvas id="scene"></canvas>
-      <header class="topbar">
+
+      <header class="mast">
         <div>
-          <p class="kicker" id="status">Loading live Open-Meteo readings…</p>
+          <p id="status">Reading the world's trapped air…</p>
           <h1>World Breath Index</h1>
+          <p class="brand-line">Where dirty air sits, and where the wind takes it next</p>
         </div>
-        <div class="actions">
-          <button id="world" type="button" hidden>Back to world</button>
-          <button id="share" type="button">Copy city link</button>
+        <div class="mast-actions">
+          <button id="mode-air" type="button" class="on">Air</button>
+          <button id="mode-water" type="button" class="quiet">Water</button>
+          <button id="mode-orbit" type="button" class="quiet">Orbit</button>
+          <button id="open-city" type="button">Open city 3D</button>
+          <button id="world" type="button" hidden>Back to Earth</button>
+          <button id="share" type="button">Copy link</button>
         </div>
       </header>
-      <aside class="panel cities">
-        <p class="label">Worst breath right now</p>
+
+      <aside class="rank-rail">
+        <p class="rail-title" id="rank-title">Trapped air, worst first</p>
         <div id="city-list"></div>
+        <div id="water-list" hidden></div>
       </aside>
-      <aside class="panel readout">
-        <p class="label" id="city-name">Loading</p>
-        <p class="pm" id="pm-value">—</p>
-        <p class="unit">Breath Index · PM2.5 raised when wind is weak</p>
-        <dl id="stats"></dl>
-        <div data-lab hidden>
-          <p class="label">Shut a source</p>
-          <div class="toggles">
-            <button type="button" data-source="fire" class="on">Fires</button>
-            <button type="button" data-source="industry" class="on">Industry</button>
-            <button type="button" data-source="traffic" class="on">Traffic</button>
+
+      <aside class="space-rail">
+        <div id="orbit-room">
+          <p class="rail-title">Objects still in orbit</p>
+          <p class="space-total" id="space-total">—</p>
+          <p class="space-note" id="space-note">CelesTrak catalog</p>
+          <div class="space-filters" id="space-filters">
+            <button type="button" data-kind="active" class="on"><i class="dot active"></i><span>Commissioned</span><strong id="count-active">—</strong></button>
+            <button type="button" data-kind="inactive" class="on"><i class="dot inactive"></i><span>Decommissioned</span><strong id="count-inactive">—</strong></button>
+            <button type="button" data-kind="rocket" class="on"><i class="dot rocket"></i><span>Rocket bodies</span><strong id="count-rocket">—</strong></button>
+            <button type="button" data-kind="debris" class="on"><i class="dot debris"></i><span>Debris</span><strong id="count-debris">—</strong></button>
+          </div>
+          <dl class="space-census" id="space-census"></dl>
+          <p class="rail-title">Constellations</p>
+          <div class="space-constellations" id="space-constellations"></div>
+          <div class="constellation-detail" id="constellation-detail" hidden>
+            <button type="button" id="constellation-back">All constellations</button>
+            <div id="constellation-summary"></div>
+            <input id="constellation-search" type="search" placeholder="Find a satellite in this constellation" />
+            <div class="constellation-members" id="constellation-members"></div>
+          </div>
+          <p class="rail-title">Upcoming retirements</p>
+          <p class="space-note" id="space-retire-note">Design-life estimates, not operator orders.</p>
+          <div class="space-retirements" id="space-retirements"></div>
+          <div class="space-pick" id="space-pick">Click a satellite, rocket body, or debris fragment to inspect its model.</div>
+          <canvas id="orbit-inspect" width="250" height="180" hidden></canvas>
+        </div>
+        <div id="water-room" hidden>
+          <p class="rail-title">World water</p>
+          <p class="space-total" id="water-total">—</p>
+          <p class="space-note" id="water-note">Natural Earth rivers and lakes, drawn as fractals</p>
+          <dl class="space-census" id="water-census"></dl>
+          <div class="space-pick" id="water-pick">Click a river or lake on Earth to read its chemistry.</div>
+        </div>
+      </aside>
+
+      <section class="water-detail" id="water-detail" hidden>
+        <p class="rail-title">River and lake detail</p>
+        <canvas id="water-fractal" width="340" height="220"></canvas>
+        <div id="water-detail-copy"></div>
+      </section>
+
+      <section class="story" id="story-panel">
+        <div class="story-main">
+          <p id="city-name">Loading</p>
+          <p class="breath" id="pm-value">—</p>
+          <p class="band" id="band">Breath Index</p>
+        </div>
+        <div class="story-compare">
+          <div>
+            <span>Breath rank</span>
+            <strong id="breath-rank">—</strong>
+          </div>
+          <div>
+            <span>AQI rank</span>
+            <strong id="aqi-rank">—</strong>
+          </div>
+          <div>
+            <span>Wind</span>
+            <strong id="wind">—</strong>
           </div>
         </div>
-        <p class="note" id="story"></p>
-      </aside>
-      <footer class="disclaimer">
-        PM2.5 is CAMS model air corrected against OpenAQ ground stations, with a range from held-out tests. Warming from ERA5 and CMIP6 high-emission models. A research index, not an official AQI.
+        <p class="lede" id="story"></p>
+        <div class="forecast" id="forecast" hidden></div>
+        <p class="downwind-path" id="downwind-path" hidden></p>
+        <dl id="stats"></dl>
+        <div class="lab-tools" data-lab hidden>
+          <button type="button" data-source="fire" class="on">Fires</button>
+          <button type="button" data-source="industry" class="on">Industry</button>
+          <button type="button" data-source="traffic" class="on">Traffic</button>
+        </div>
+      </section>
+
+      <footer>
+        Research view, not an official index. Air from CAMS and Open-Meteo. Water chemistry can be years old. Orbit dates are design-life estimates. Buildings and roads © OpenStreetMap contributors.
       </footer>
     </div>
     <script type="module" src="/src/main.js"></script>

@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "bun ./node_modules/vite/bin/vite.js",
     "build": "bun ./node_modules/vite/bin/vite.js build",
-    "preview": "bun ./node_modules/vite/bin/vite.js preview"
+    "preview": "bun ./node_modules/vite/bin/vite.js preview",
+    "test": "bun test ./tests",
+    "space": "bun scripts/fetch-space.js && bun scripts/fetch-gp-years.js && bun scripts/build-space-catalog.js"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
     "exceljs": "^4.4.0",
+    "h3-js": "^4.5.0",
+    "satellite.js": "^7.2.0",
     "three": "^0.188.0"
   },
   "devDependencies": {
